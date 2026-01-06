@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { databaseConfig, authConfig, envValidationSchema } from './config';
+import { databaseConfig, authConfig, envValidationSchema, AppConfigModule } from './config';
+import { DbModule } from './db/db.module';
 
 @Module({
   imports: [
@@ -18,6 +19,8 @@ import { databaseConfig, authConfig, envValidationSchema } from './config';
         return value;
       },
     }),
+    AppConfigModule,
+    DbModule,
   ],
   controllers: [],
   providers: [],
