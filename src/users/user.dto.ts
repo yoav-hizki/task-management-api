@@ -1,6 +1,15 @@
+import { IsString, IsNotEmpty, MinLength } from 'class-validator';
+
 export class UserDto {
-  id!: string;
+  id?: string;
+
+  @IsString()
+  @IsNotEmpty()
   username!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(6)
   password!: string;
 }
 
