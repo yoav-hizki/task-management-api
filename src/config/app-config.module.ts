@@ -1,9 +1,10 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { DATABASE_CONFIG, DatabaseConfig, AUTH_CONFIG, AuthConfig } from './tokens';
 import databaseConfig from './database.config';
 import authConfig from './auth.config';
 
+@Global()
 @Module({
   imports: [ConfigModule.forFeature(databaseConfig), ConfigModule.forFeature(authConfig)],
   providers: [

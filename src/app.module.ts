@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { databaseConfig, authConfig, envValidationSchema, AppConfigModule } from './config';
+import { databaseConfig, authConfig, envValidationSchema } from './config';
 import { DbModule } from './db/db.module';
+import { TaskModule } from './task/task.module';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -19,8 +22,10 @@ import { DbModule } from './db/db.module';
         return value;
       },
     }),
-    AppConfigModule,
     DbModule,
+    TaskModule,
+    AuthModule,
+    UsersModule,
   ],
   controllers: [],
   providers: [],
