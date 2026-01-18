@@ -1,6 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsersService } from './users.service';
-import { Repository } from 'typeorm';
 import { UserEntity } from '../db/entities/user.entity';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
@@ -11,8 +10,6 @@ jest.mock('bcrypt');
 
 describe('UsersService', () => {
   let service: UsersService;
-  let repository: Repository<UserEntity>;
-  let configService: ConfigService;
 
   const mockRepository = {
     save: jest.fn(),
@@ -39,10 +36,6 @@ describe('UsersService', () => {
     }).compile();
 
     service = module.get<UsersService>(UsersService);
-    repository = module.get<Repository<UserEntity>>(
-      getRepositoryToken(UserEntity),
-    );
-    configService = module.get<ConfigService>(ConfigService);
 
     jest.clearAllMocks();
   });
@@ -120,9 +113,7 @@ describe('UsersService', () => {
 
       // Create a new mock with custom salt rounds
       const customMockConfigService = {
-        get: jest
-          .fn()
-          .mockReturnValue({ bcryptSaltRounds: customSaltRounds }),
+        get: jest.fn().mockReturnValue({ bcryptSaltRounds: customSaltRounds }),
       };
 
       // Create a new module with the custom config

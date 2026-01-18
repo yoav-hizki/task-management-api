@@ -21,9 +21,6 @@ export default registerAs('auth', () => {
   return plainToClass(AuthConfig, {
     jwtSecret: process.env.JWT_SECRET,
     jwtExpirationTime: process.env.JWT_EXPIRATION_TIME || '3600s',
-    bcryptSaltRounds: parseInt(
-      process.env.AUTH_BCRYPT_SALT_ROUNDS || '10',
-      10,
-    ),
+    bcryptSaltRounds: parseInt(process.env.AUTH_BCRYPT_SALT_ROUNDS || '10', 10),
   });
 });
