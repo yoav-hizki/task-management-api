@@ -5,6 +5,7 @@ import databaseConfig from './config/database.config';
 import authConfig from './config/auth.config';
 import { validateConfig } from './config/validation';
 import { DbModule } from './db/db.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { DbModule } from './db/db.module';
       expandVariables: true,
     }),
     DbModule,
+    UsersModule,
   ],
   controllers: [],
   providers: [],
