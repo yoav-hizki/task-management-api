@@ -4,11 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { DbModule } from './db/db.module';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    UsersModule,
-    DbModule,
-  ],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), UsersModule, DbModule],
   controllers: [],
   providers: [],
 })
